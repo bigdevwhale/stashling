@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A knotted bundle for themed (monochrome) icons, inside the adaptive icon's safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M44,46 C34,52 32,74 54,76 C76,74 74,52 64,46 Z M46,44 L40,32 C44,30 48,34 50,40 Z M62,44 L68,32 C64,30 60,34 58,40 Z M48,42 L60,42 L60,47 L48,47 Z" />
+</vector>
