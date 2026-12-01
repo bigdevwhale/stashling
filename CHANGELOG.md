@@ -6,6 +6,15 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- **Lingvale**: the keepers move into the village, into the Storehouse. Lingvale sees the keepers, how grown they are and who is asleep under a heap, the days finds were saved and opened, and can move the full backup to another phone.
+
+<!-- tg
+Зверьки-хранители переезжают в деревню Lingvale: там у них Кладовая.
+-->
+
 ## [1.0.0] - 2026-12-01
 
 First release.

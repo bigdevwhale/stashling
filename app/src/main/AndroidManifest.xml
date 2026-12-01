@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Pages of saved links are read to keep their text; old links are checked once a week. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -52,6 +53,13 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+
+        <!-- Lingvale, the village of all the -ling pets, reads the keepers and the days from here; it checks who asks. -->
+        <provider
+            android:name=".bridge.VillageProvider"
+            android:authorities="${applicationId}.village"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider" />
 
         <!-- Persists the in-app language choice on Android 12 and older. -->
         <service

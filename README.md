@@ -25,6 +25,7 @@ Found an interesting article, recipe or video? Tap Share and pick “Give to the
 - **A reader** with the page's saved text; mark paragraphs with sparkles. Once a week old links are checked: if a page is gone the find turns to stone, but its text stays.
 - **Treasures, bundles and your own categories.** The little dragon keeps the most precious on his gold. A bundle is a pick of links to send at once. Rare guests come to the glade for deeds and keep categories of your own, like “Gifts for mum”.
 - **Moving in and out.** Bookmarks from a browser, Pocket, Raindrop and Telegram's Saved Messages. Save as browser bookmarks, a Markdown list or a full backup.
+- **Lingvale.** The keepers also live in the Lingvale village, in the Storehouse.
 - Every page has a ? that explains it. No account, no ads; everything stays on the phone. English and Russian.
 
 <p align="center">
