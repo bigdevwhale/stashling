@@ -6,6 +6,16 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- **Counters**: on the glade each keeper shows how many finds it keeps, with the unopened ones in rust before it (3/12); in a burrow every tab counts its finds: waiting, all and opened (#2).
+
+<!-- tg
+Теперь видно, сколько всего лежит у каждого зверька: на поляне у имени число находок, рыжим – сколько ещё не открыто.
+В логове счётчики у всех вкладок: «Ждут», «Все» и «Открытые».
+-->
+
 ## [1.1.0] - 2026-12-01
 
 ### Added

@@ -34,7 +34,11 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -162,7 +166,7 @@ private fun Spot(w: World, k: Keeper, size: Dp, modifier: Modifier) {
             Pic("home_${sp.home}", Modifier.align(Alignment.BottomStart).offset(x = size * 0.02f).size(size * 0.62f))
             Creature(sp.id, pose, size * (if (young && pose != Pose.ASLEEP) 0.5f else 0.6f), Modifier.align(Alignment.BottomEnd).offset(x = -size * 0.04f, y = size * 0.02f))
         }
-        // one line: the name and, in rust, how many wait
+        // one line: the name, in rust how many wait, and quietly how many it keeps in all
         Row(
             Modifier.offset(y = (-4).dp).widthIn(max = size + 14.dp).label(8.dp).padding(horizontal = 6.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -170,7 +174,17 @@ private fun Spot(w: World, k: Keeper, size: Dp, modifier: Modifier) {
             val name = k.title()
             Text(name, style = if (name.length > 10) T.name.copy(fontSize = T.name.fontSize * 0.8f) else T.name,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-            if (waiting > 0) Text("  $waiting", style = T.tiny.copy(color = C.rust, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), maxLines = 1)
+            if (kept.isNotEmpty()) Text(
+                buildAnnotatedString {
+                    append("  ")
+                    if (waiting > 0) {
+                        withStyle(SpanStyle(color = C.rust, fontWeight = FontWeight.Bold)) { append("$waiting") }
+                        append("/")
+                    }
+                    append("${kept.size}")
+                },
+                style = T.tiny, maxLines = 1,
+            )
         }
     }
 }

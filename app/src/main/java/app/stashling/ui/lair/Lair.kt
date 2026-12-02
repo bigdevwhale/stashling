@@ -88,7 +88,11 @@ fun LairScreen(store: Store, w: World, keeperId: Long) {
             FirstNote(Help.lair, store.prefs, Modifier.padding(bottom = 8.dp))
             Column(Modifier.weight(1f).fillMaxWidth().page().padding(horizontal = 8.dp)) {
                 Tabs(
-                    listOf(Show.WAITING to tr("Ждут ${waiting.size}", "Waiting ${waiting.size}"), Show.ALL to tr("Все", "All"), Show.POLISHED to tr("Открытые", "Opened")),
+                    listOf(
+                        Show.WAITING to tr("Ждут ${waiting.size}", "Waiting ${waiting.size}"),
+                        Show.ALL to tr("Все ${kept.size}", "All ${kept.size}"),
+                        Show.POLISHED to (kept.size - waiting.size).let { tr("Открытые $it", "Opened $it") },
+                    ),
                     show, Modifier.padding(top = 2.dp),
                 ) { show = it }
                 if (list.isEmpty()) {

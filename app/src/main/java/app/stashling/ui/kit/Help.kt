@@ -112,8 +112,8 @@ object Help {
         "Bring bookmarks from a browser, Pocket, Raindrop or Telegram, and save everything to a file: browser bookmarks, a Markdown list or a full copy for another phone.")
 
     val glade = Page("glade", "Поляна", "The glade",
-        "Это ваша поляна. Каждое существо хранит свою категорию: статьи, видео, рецепты… Нажмите на существо, чтобы увидеть его находки, а «+» или «Поделиться» в любом приложении – чтобы принести новую.",
-        "This is your glade. Each creature keeps its own category: articles, videos, recipes… Tap a creature to see its finds; tap + or Share in any app to bring a new one.",
+        "Это ваша поляна. Каждое существо хранит свою категорию: статьи, видео, рецепты… Число у имени – сколько у него находок, рыжим – сколько из них ещё не открыто. Нажмите на существо, чтобы увидеть его находки, а «+» или «Поделиться» в любом приложении – чтобы принести новую.",
+        "This is your glade. Each creature keeps its own category: articles, videos, recipes… The number by its name is how many finds it keeps, in rust how many of them are still unopened. Tap a creature to see its finds; tap + or Share in any app to bring a new one.",
         listOf(KEEPER, SAVE, MORNING, GROW, GUESTS, FAIR, ASK))
     val lair = Page("lair", "Логово", "The burrow",
         "Здесь лежат находки одного существа. «Ждут» – ещё не открытые, самые давние сверху. Нажмите на находку, чтобы открыть её; долгое нажатие – переложить другому.",
