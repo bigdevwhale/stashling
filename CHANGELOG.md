@@ -6,6 +6,19 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.2.1] - 2026-12-21
+
+### Added
+- **Pictures on the whole screen (#5):** a tap on a saved picture opens it full screen; pinch or double-tap to look closer, drag to move around, tap or «back» to close.
+
+### Fixed
+- **Links that differ only in a utm tag (#6):** only the known ad tags (utm_source, utm_medium, utm_campaign…) are dropped when comparing links, so sites that keep the page itself in a tag, like Magnit's recipes in utm_target, no longer count two recipes as one.
+
+<!-- tg
+Сохранённую картинку теперь можно открыть на весь экран и приблизить пальцами или двойным нажатием
+Исправлено: разные рецепты из приложения Магнита больше не считаются одной и той же ссылкой
+-->
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

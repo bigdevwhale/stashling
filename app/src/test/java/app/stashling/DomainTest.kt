@@ -8,6 +8,7 @@ import app.stashling.domain.Page
 import app.stashling.domain.Query
 import app.stashling.domain.Stem
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Calendar
@@ -23,6 +24,11 @@ class DomainTest {
     @Test fun linksOneSpelling() {
         assertEquals(Links.norm("https://youtu.be/abc?si=xyz"), Links.norm("https://www.youtube.com/watch?v=abc&feature=share"))
         assertEquals(Links.norm("https://habr.com/ru/articles/1/?utm_source=tg#comments"), Links.norm("http://m.habr.com/ru/articles/1"))
+        // #6: Magnit keeps the recipe itself in utm_target, two recipes are two links
+        val a = "https://sitelinker.prod.ya.magnit.ru/?utm_target=online-journal/recipes/detail/790"
+        val b = "https://sitelinker.prod.ya.magnit.ru/?utm_target=online-journal/recipes/detail/7851"
+        assertNotEquals(Links.norm(a), Links.norm(b))
+        assertEquals(Links.norm(a), Links.norm("$a&utm_medium=share&utm_campaign=x"))
         assertEquals("habr.com", Links.host("https://www.habr.com/ru/"))
         assertEquals(listOf("https://example.com/a(b)"), Links.all("see https://example.com/a(b)."))
     }

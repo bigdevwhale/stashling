@@ -3,7 +3,8 @@ package app.stashling.domain
 /** Links: finding them in shared text, telling two spellings of one link apart from two links. */
 object Links {
     private val URL = Regex("""(?i)\b((?:https?://|www\.)[^\s<>"'«»]+)""")
-    private val TRACKING = setOf("fbclid", "gclid", "yclid", "dclid", "msclkid", "igshid", "si", "feature", "ref_src", "_openstat", "utm_referrer", "mc_cid", "mc_eid")
+    private val TRACKING = setOf("fbclid", "gclid", "yclid", "dclid", "msclkid", "igshid", "si", "feature", "ref_src", "_openstat", "utm_referrer", "mc_cid", "mc_eid",
+        "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "utm_name", "utm_place", "utm_reader", "utm_social", "utm_brand")
 
     /** Every link in a piece of text, trimmed of trailing punctuation. */
     fun all(text: String): List<String> = URL.findAll(text).map { m ->
@@ -32,7 +33,7 @@ object Links {
 
     /**
      * One spelling for one link, to catch a second save of the same thing: no scheme, no www., no fragment,
-     * no tracking tags, no trailing slash; youtu.be and shorts become watch?v=.
+     * no tracking tags (only the known ones: some sites keep the page itself in «utm_target», #6), no trailing slash; youtu.be and shorts become watch?v=.
      */
     fun norm(url: String): String {
         if (url.isBlank()) return ""
@@ -41,7 +42,7 @@ object Links {
         var path = noFrag.substringAfter("://", noFrag).substringAfter('/', "").substringBefore('?')
         val query = noFrag.substringAfter('?', "")
         var params = query.split('&').filter { it.isNotBlank() }
-            .filterNot { val k = it.substringBefore('=').lowercase(); k.startsWith("utm_") || k in TRACKING }
+            .filterNot { val k = it.substringBefore('=').lowercase(); k in TRACKING }
             .sorted()
         var h = host
         if (h == "youtu.be") { params = listOf("v=$path") + params.filterNot { it.startsWith("t=") }; path = "watch"; h = "youtube.com" }

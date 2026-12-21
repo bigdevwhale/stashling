@@ -114,7 +114,13 @@ fun BoxScope.FindSheet(store: Store, w: World, scope: CoroutineScope) {
             }
             if (f.pic.isNotEmpty()) {
                 val img = remember(f.pic) { store.picFile(f.pic)?.let { Art.file(it, 1080) } }
-                if (img != null) Image(img, null, Modifier.padding(top = 12.dp).fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.Fit)
+                var big by remember(f.pic) { mutableStateOf(false) }
+                // a tap opens it on the whole screen, to look closer (#5)
+                if (img != null) Image(img, tr("Открыть картинку", "Open the picture"), Modifier.padding(top = 12.dp).fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(10.dp)).clickable { big = true }, contentScale = ContentScale.Fit)
+                if (big) {
+                    val whole = remember(f.pic) { store.picFile(f.pic)?.let { Art.file(it, 2048) } }
+                    if (whole != null) PicViewer(whole) { big = false } else big = false
+                }
             }
             val ff = full
             // only what the owner wrote: their note and runes
